@@ -17,13 +17,15 @@
 
 ## 安装
 
+> 也可以直接对一个 Claude Code 会话说:**「帮我克隆并安装 https://github.com/u7079256/claude-zh-style」** —— 它会按 [INSTALL.md](INSTALL.md) 自动执行。
+
 ```sh
-git clone <你的-repo-url> claude-zh-style
-cd claude-zh-style
-# Linux / macOS(服务器):
-sh install.sh
-# Windows:
-#   powershell -ExecutionPolicy Bypass -File .\install.ps1
+# Linux / macOS(服务器),一行搞定:
+git clone https://github.com/u7079256/claude-zh-style.git && sh claude-zh-style/install.sh
+```
+```powershell
+# Windows,一行搞定:
+git clone https://github.com/u7079256/claude-zh-style.git; powershell -ExecutionPolicy Bypass -File .\claude-zh-style\install.ps1
 ```
 
 安装脚本做三件事,**幂等、绝不覆盖你已有的 `~/.claude/CLAUDE.md`**:
