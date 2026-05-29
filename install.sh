@@ -12,12 +12,20 @@ mkdir -p "$CLAUDE_DIR/skills"
 cp "$REPO_DIR/claude/zh-style.md" "$CLAUDE_DIR/zh-style.md"
 echo "OK  $CLAUDE_DIR/zh-style.md"
 
-# 2) zh-fix 技能(目录丢进去即可被发现,无需注册)
-rm -rf "$CLAUDE_DIR/skills/zh-fix"
-cp -R "$REPO_DIR/claude/skills/zh-fix" "$CLAUDE_DIR/skills/zh-fix"
-echo "OK  skill: zh-fix"
+# 2) 所有技能(目录丢进去即可被发现,无需注册)
+for d in "$REPO_DIR"/claude/skills/*/; do
+  [ -d "$d" ] || continue
+  name="$(basename "$d")"
+  rm -rf "$CLAUDE_DIR/skills/$name"
+  cp -R "$d" "$CLAUDE_DIR/skills/$name"
+  echo "OK  skill: $name"
+done
 
-# 3) 让 CLAUDE.md 导入本系统 —— 只加一行,never clobber 已有内容
+# 3) 记下本仓库位置,供 zh-sync 技能「帮我更新」时定位
+printf '%s\n' "$REPO_DIR" > "$CLAUDE_DIR/.zh-style-repo"
+echo "OK  recorded repo path -> $CLAUDE_DIR/.zh-style-repo"
+
+# 4) 让 CLAUDE.md 导入本系统 —— 只加一行,never clobber 已有内容
 CLAUDE_MD="$CLAUDE_DIR/CLAUDE.md"
 IMPORT_LINE="@~/.claude/zh-style.md"
 [ -f "$CLAUDE_MD" ] || : > "$CLAUDE_MD"

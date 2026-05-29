@@ -30,7 +30,7 @@ git clone https://github.com/u7079256/claude-zh-style.git; powershell -Execution
 
 安装脚本做三件事,**幂等、绝不覆盖你已有的 `~/.claude/CLAUDE.md`**:
 1. 把 `claude/zh-style.md` 拷到 `~/.claude/zh-style.md`;
-2. 把 `zh-fix` 技能拷到 `~/.claude/skills/zh-fix/`;
+2. 把 `zh-fix` / `zh-sync` 技能拷到 `~/.claude/skills/`,并记下本仓库位置(供 `zh-sync` 用);
 3. 在 `~/.claude/CLAUDE.md` 末尾加**一行** `@~/.claude/zh-style.md`(已存在则跳过)。
 
 装完**开一个新的 Claude Code 会话**;首次会弹一次导入授权,允许即可。
@@ -50,6 +50,8 @@ git clone https://github.com/u7079256/claude-zh-style.git; powershell -Execution
 git pull
 sh install.sh   # 重新拷贝即可;CLAUDE.md 的导入行不会重复添加
 ```
+
+**或者直接对会话说**:「帮我更新中文系统:把 `X` 加进术语表」「把这条翻译腔加进清单」——`zh-sync` 技能会自动**改源文件 → 本机重装 → commit → push 到 GitHub**(先 `pull --rebase` 防冲突,绝不 force-push)。其它服务器之后 `git pull && install` 同步即可。
 
 ## 设计说明(为什么这么做)
 
