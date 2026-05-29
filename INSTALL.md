@@ -31,4 +31,4 @@ git clone https://github.com/u7079256/claude-zh-style.git; powershell -Execution
 ## 红线
 - 不要 `sudo`;只动当前用户的 `~/.claude/`。
 - 不要覆盖或重写用户已有的 `~/.claude/CLAUDE.md` —— 脚本只追加一行,守住这个保证。
-- 不要去同步用户的 memory 账本(`answer-style.md` / `user-profile.md`)—— 那是每台机器本地增长的状态。
+- 不要去同步用户的 memory 记录文件(`answer-style.md` / `user-profile.md`)—— 那是每台机器本地增长的状态。

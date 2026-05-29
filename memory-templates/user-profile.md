@@ -1,6 +1,6 @@
 ---
 name: user-profile
-description: 用户身份与工作偏好;含「意图/表达习惯」记录账本(理解准确线)
+description: 用户身份与工作偏好;含「意图/表达习惯」记录(理解准确线)
 metadata:
   type: user
 ---
